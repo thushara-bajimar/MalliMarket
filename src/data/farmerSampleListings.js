@@ -38,7 +38,7 @@ export const farmerSampleListings = [
     price: 140,
     district: 'Dakshina Kannada',
     location: 'Moodbidri',
-    harvestDate: daysFromNow(2),
+    harvestDate: daysFromNow(0),
     imageUrl: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80',
     status: 'active',
     activity: 'Listing available',

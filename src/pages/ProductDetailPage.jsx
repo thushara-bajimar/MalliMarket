@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import Badge from '../components/Badge.jsx'
 import Button from '../components/Button.jsx'
+import BuyerOrderPanel from '../components/BuyerOrderPanel.jsx'
 import Card from '../components/Card.jsx'
 import { useListings } from '../context/ListingsContext.jsx'
 import { farmerDisplayName } from '../lib/marketplaceUtils.js'
@@ -67,14 +68,8 @@ const ProductDetailPage = () => {
             </dl>
           </Card>
 
-          <Button className="mt-5 w-full" disabled title={soldOut ? 'This produce is sold out.' : 'Ordering will be available in a later development stage.'}>
-            {soldOut ? 'Sold out' : isUpcoming ? 'Pre-order coming in a later stage' : 'Ordering coming in a later stage'}
-          </Button>
-          <p className="mt-3 text-xs leading-5 text-ink-500">
-            {soldOut
-              ? 'This listing is not available for purchase.'
-              : 'Order and pre-order workflows are not active yet. Prices shown are farmer-provided sample data, not verified market rates.'}
-          </p>
+          <BuyerOrderPanel key={listing.id} isUpcoming={isUpcoming} listing={listing} soldOut={soldOut} />
+          <p className="mt-3 text-xs leading-5 text-ink-500">Prices are farmer-provided demo data and are not verified market rates.</p>
         </div>
       </div>
     </div>

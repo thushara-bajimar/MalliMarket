@@ -1,8 +1,10 @@
 import { Route, Routes } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout.jsx'
 import BuyerDashboardPage from '../pages/BuyerDashboardPage.jsx'
+import BuyerOrdersPage from '../pages/BuyerOrdersPage.jsx'
 import FarmerDashboardPage from '../pages/FarmerDashboardPage.jsx'
 import FarmerListingsPage from '../pages/FarmerListingsPage.jsx'
+import FarmerOrdersPage from '../pages/FarmerOrdersPage.jsx'
 import HomePage from '../pages/HomePage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
 import MarketplacePage from '../pages/MarketplacePage.jsx'
@@ -22,14 +24,14 @@ const roleRoutes = [
     pages: [
       { path: '/farmer/dashboard', title: 'Farmer dashboard', audience: 'Farmer', component: FarmerDashboardPage },
       { path: '/farmer/listings', title: 'Farmer listings', audience: 'Farmer', component: FarmerListingsPage },
-      { path: '/farmer/orders', title: 'Farmer orders', audience: 'Farmer' },
+      { path: '/farmer/orders', title: 'Farmer orders', audience: 'Farmer', component: FarmerOrdersPage },
     ],
   },
   {
     role: 'buyer',
     pages: [
       { path: '/buyer/dashboard', title: 'Buyer dashboard', audience: 'Buyer', component: BuyerDashboardPage },
-      { path: '/buyer/orders', title: 'Buyer orders', audience: 'Buyer' },
+      { path: '/buyer/orders', title: 'Buyer orders', audience: 'Buyer', component: BuyerOrdersPage },
     ],
   },
   {

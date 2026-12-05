@@ -5,10 +5,7 @@ import Card from '../components/Card.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
-import { DEMO_FARMER_EMAIL } from '../data/farmerSampleListings.js'
 import { useListings } from '../context/ListingsContext.jsx'
-
-const sampleOrderStats = { pendingRequests: 2, completedOrders: 8 }
 
 const formatDate = (dateValue) => new Date(dateValue).toLocaleDateString('en-IN', {
   day: 'numeric',
@@ -17,7 +14,7 @@ const formatDate = (dateValue) => new Date(dateValue).toLocaleDateString('en-IN'
 
 const FarmerDashboardPage = () => {
   const { currentUser } = useAuth()
-  const { listings } = useListings()
+  const { listings, orders } = useListings()
   const activeListings = listings.filter((listing) => listing.status === 'active')
   const quantityByUnit = activeListings.reduce((totals, listing) => {
     totals[listing.unit] = (totals[listing.unit] ?? 0) + Number(listing.quantity)
@@ -26,7 +23,9 @@ const FarmerDashboardPage = () => {
   const availableQuantity = Object.entries(quantityByUnit)
     .map(([unit, quantity]) => `${quantity} ${unit}`)
     .join(' · ') || '0'
-  const orders = currentUser?.email === DEMO_FARMER_EMAIL ? sampleOrderStats : { pendingRequests: 0, completedOrders: 0 }
+  const farmerOrders = orders.filter((order) => order.farmerEmail === currentUser?.email?.toLowerCase())
+  const pendingRequests = farmerOrders.filter((order) => order.status === 'pending').length
+  const completedOrders = farmerOrders.filter((order) => order.type === 'regular' && order.status === 'completed').length
   const recentListings = [...listings]
     .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
     .slice(0, 4)
@@ -34,8 +33,8 @@ const FarmerDashboardPage = () => {
   const stats = [
     { label: 'Active listings', value: activeListings.length, note: 'Currently offered by you' },
     { label: 'Available produce', value: availableQuantity, note: 'Active quantity, grouped by unit' },
-    { label: 'Pending buyer requests', value: orders.pendingRequests, note: 'Sample marketplace activity' },
-    { label: 'Completed orders', value: orders.completedOrders, note: 'Sample marketplace activity' },
+    { label: 'Pending buyer requests', value: pendingRequests, note: 'Regular orders and pre-order requests' },
+    { label: 'Completed orders', value: completedOrders, note: 'Orders marked fulfilled' },
   ]
 
   return (
@@ -48,7 +47,10 @@ const FarmerDashboardPage = () => {
           </h1>
           <p className="mt-2 text-sm text-ink-500">Here’s a simple overview of your produce and marketplace activity.</p>
         </div>
-        <Button as={Link} to="/farmer/listings">Manage my listings</Button>
+        <div className="flex flex-wrap gap-2">
+          <Button as={Link} to="/farmer/listings">Manage my listings</Button>
+          <Button as={Link} to="/farmer/orders" variant="secondary">Review orders</Button>
+        </div>
       </div>
 
       <section aria-label="Farmer statistics" className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -88,7 +90,7 @@ const FarmerDashboardPage = () => {
         <Card className="bg-soil-50 p-5 sm:p-6">
           <p className="text-sm font-semibold text-ink-900">Marketplace overview</p>
           <p className="mt-2 text-sm leading-6 text-ink-500">
-            Orders and buyer requests are not connected in this stage. Demo farmer counts are sample figures; new farmer accounts start at zero.
+            Orders, request statuses and inventory changes are saved in this browser demo. No payment is collected.
           </p>
           <div className="mt-5 border-t border-soil-200 pt-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">Your district</p>
