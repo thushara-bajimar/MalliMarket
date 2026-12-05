@@ -1,0 +1,78 @@
+const daysFromNow = (days) => {
+  const date = new Date()
+  date.setDate(date.getDate() + days)
+  return date.toISOString().slice(0, 10)
+}
+
+export const DEMO_FARMER_EMAIL = 'farmer@mallimarket.com'
+
+export const farmerSampleListings = [
+  {
+    id: 'demo-listing-mallige',
+    ownerEmail: DEMO_FARMER_EMAIL,
+    productName: 'Udupi Mallige',
+    category: 'Flowers',
+    description: 'Freshly picked jasmine buds, carefully sorted for garland makers and local florists.',
+    quantity: 18,
+    unit: 'bunches',
+    price: 950,
+    district: 'Udupi',
+    location: 'Shankarapura',
+    harvestDate: daysFromNow(1),
+    imageUrl: 'https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80',
+    status: 'active',
+    activity: 'Listing available',
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: 'demo-listing-marigold',
+    ownerEmail: DEMO_FARMER_EMAIL,
+    productName: 'Yellow Marigold',
+    category: 'Flowers',
+    description: 'Bright, fresh marigold flowers suitable for events and decorations.',
+    quantity: 32,
+    unit: 'kg',
+    price: 140,
+    district: 'Dakshina Kannada',
+    location: 'Moodbidri',
+    harvestDate: daysFromNow(2),
+    imageUrl: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80',
+    status: 'active',
+    activity: 'Listing available',
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: 'demo-listing-turmeric',
+    ownerEmail: DEMO_FARMER_EMAIL,
+    productName: 'Coastal Turmeric',
+    category: 'Aromatic Plants',
+    description: 'Sun-dried turmeric fingers from a small coastal holding.',
+    quantity: 45,
+    unit: 'kg',
+    price: 185,
+    district: 'Udupi',
+    location: 'Karkala',
+    harvestDate: daysFromNow(12),
+    imageUrl: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    status: 'active',
+    activity: 'Listing available',
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: 'demo-listing-tulsi',
+    ownerEmail: DEMO_FARMER_EMAIL,
+    productName: 'Fresh Tulsi Leaves',
+    category: 'Medicinal Plants',
+    description: 'Freshly harvested tulsi leaves, packed in small market-ready bundles.',
+    quantity: 0,
+    unit: 'packets',
+    price: 35,
+    district: 'Udupi',
+    location: 'Brahmavar',
+    harvestDate: daysFromNow(-2),
+    imageUrl: '',
+    status: 'sold out',
+    activity: 'Marked sold out',
+    updatedAt: new Date().toISOString(),
+  },
+]
