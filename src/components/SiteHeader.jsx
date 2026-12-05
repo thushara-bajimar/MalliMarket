@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import Button from './Button.jsx'
+import { useAuth } from '../context/AuthContext.jsx'
 
 const mainLinks = [
   { to: '/', label: 'Home', end: true },
@@ -10,9 +11,36 @@ const mainLinks = [
 
 const linkClass = ({ isActive }) =>
   `rounded-lg px-3 py-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-leaf-500 focus-visible:ring-offset-2 ${isActive ? 'bg-leaf-50 text-leaf-800' : 'text-ink-700 hover:bg-soil-100 hover:text-ink-900'}`
+const roleLabels = { farmer: 'Farmer', buyer: 'Buyer', admin: 'Admin' }
 
 const SiteHeader = () => {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { currentUser, logout } = useAuth()
+  const navigate = useNavigate()
+
+  const handleLogout = () => {
+    navigate('/', { replace: true })
+    logout()
+    setMenuOpen(false)
+  }
+
+  const dashboardPath = currentUser ? `/${currentUser.role}/dashboard` : '/login'
+  const accountActions = currentUser ? (
+    <>
+      <NavLink className="rounded-lg px-3 py-2 text-sm font-semibold text-ink-700 hover:text-ink-900" to={dashboardPath}>
+        {roleLabels[currentUser.role]} dashboard
+      </NavLink>
+      <Button onClick={handleLogout} variant="secondary">Log out</Button>
+    </>
+  ) : (
+    <>
+      <NavLink className={({ isActive }) => `rounded-lg px-3 py-2 text-sm font-semibold ${isActive ? 'text-leaf-800' : 'text-ink-700 hover:text-ink-900'}`} to="/login">
+        Log in
+      </NavLink>
+      <Button as={Link} to="/register">Get started</Button>
+    </>
+  )
+
   useEffect(() => {
     if (!menuOpen) return undefined
 
@@ -52,12 +80,7 @@ const SiteHeader = () => {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <NavLink className={({ isActive }) => `rounded-lg px-3 py-2 text-sm font-semibold ${isActive ? 'text-leaf-800' : 'text-ink-700 hover:text-ink-900'}`} to="/login">
-            Log in
-          </NavLink>
-          <Button as={Link} to="/register">Get started</Button>
-        </div>
+        <div className="hidden items-center gap-2 md:flex">{accountActions}</div>
 
         <button
           aria-controls="mobile-navigation"
@@ -83,9 +106,8 @@ const SiteHeader = () => {
                 {link.label}
               </NavLink>
             ))}
-            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-soil-100 pt-4">
-              <Button as={Link} className="w-full" onClick={() => setMenuOpen(false)} to="/login" variant="secondary">Log in</Button>
-              <Button as={Link} className="w-full" onClick={() => setMenuOpen(false)} to="/register">Get started</Button>
+            <div className="mt-3 grid grid-cols-2 items-center gap-2 border-t border-soil-100 pt-4" onClick={() => setMenuOpen(false)}>
+              {accountActions}
             </div>
           </div>
         </nav>
