@@ -25,6 +25,14 @@ const SiteHeader = () => {
   }
 
   const dashboardPath = currentUser ? `/${currentUser.role}/dashboard` : '/login'
+  const navLinks = currentUser?.role === 'buyer'
+    ? [
+        mainLinks[0],
+        { to: '/marketplace', label: 'Browse Marketplace' },
+        mainLinks[2],
+        { to: '/buyer/orders', label: 'My Orders' },
+      ]
+    : mainLinks
   const accountActions = currentUser ? (
     <>
       <NavLink className="rounded-lg px-3 py-2 text-sm font-semibold text-ink-700 hover:text-ink-900" to={dashboardPath}>
@@ -73,7 +81,7 @@ const SiteHeader = () => {
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
-          {mainLinks.map((link) => (
+          {navLinks.map((link) => (
             <NavLink className={linkClass} end={link.end} key={link.to} to={link.to}>
               {link.label}
             </NavLink>
@@ -101,7 +109,7 @@ const SiteHeader = () => {
       {menuOpen && (
         <nav aria-label="Mobile navigation" className="border-t border-soil-200 bg-white px-4 py-4 shadow-lg md:hidden" id="mobile-navigation">
           <div className="mx-auto grid max-w-7xl gap-1">
-            {mainLinks.map((link) => (
+            {navLinks.map((link) => (
               <NavLink className={linkClass} end={link.end} key={link.to} onClick={() => setMenuOpen(false)} to={link.to}>
                 {link.label}
               </NavLink>

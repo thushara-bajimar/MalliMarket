@@ -23,6 +23,7 @@ export const ListingsProvider = ({ children }) => {
   const [listingsByOwner, setListingsByOwner] = useState(readListings)
   const ownerEmail = currentUser?.email?.toLowerCase() ?? ''
   const listings = useMemo(() => listingsByOwner[ownerEmail] ?? [], [listingsByOwner, ownerEmail])
+  const allListings = useMemo(() => Object.values(listingsByOwner).flat(), [listingsByOwner])
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(listingsByOwner))
@@ -33,8 +34,10 @@ export const ListingsProvider = ({ children }) => {
       ...listing,
       id: globalThis.crypto?.randomUUID?.() ?? `listing-${Date.now()}`,
       ownerEmail,
+      farmerName: currentUser?.fullName ?? 'Local farmer',
       status: Number(listing.quantity) > 0 ? 'active' : 'sold out',
       activity: 'Listing created',
+      createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     }
     setListingsByOwner((current) => ({
@@ -80,7 +83,7 @@ export const ListingsProvider = ({ children }) => {
   }
 
   return (
-    <ListingsContext.Provider value={{ listings, addListing, updateListing, deleteListing, setListingStatus }}>
+    <ListingsContext.Provider value={{ listings, allListings, addListing, updateListing, deleteListing, setListingStatus }}>
       {children}
     </ListingsContext.Provider>
   )
