@@ -1,10 +1,10 @@
 import { Route, Routes } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout.jsx'
+import HomePage from '../pages/HomePage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
 import PlaceholderPage from '../pages/PlaceholderPage.jsx'
 
 const pageRoutes = [
-  { path: '/', title: 'Home', audience: 'Public page' },
   { path: '/marketplace', title: 'Marketplace', audience: 'Public page' },
   { path: '/about', title: 'About MalliMarket', audience: 'Public page' },
   { path: '/login', title: 'Log in', audience: 'Account access' },
@@ -20,6 +20,7 @@ const pageRoutes = [
 const AppRoutes = () => (
   <Routes>
     <Route element={<AppLayout />}>
+      <Route element={<HomePage />} path="/" />
       {pageRoutes.map(({ path, title, audience }) => (
         <Route
           element={<PlaceholderPage audience={audience} title={title} />}
