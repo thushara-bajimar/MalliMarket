@@ -24,4 +24,4 @@ Vite prints the local development URL after startup.
 
 ## Current scope
 
-Stage 1 includes the React/Vite scaffold, Tailwind CSS integration, client-side routing, and a minimal setup screen. Marketplace product functionality will be added in approved stages.
+Stage 1 established the React/Vite scaffold, Tailwind CSS integration and client-side routing. Stage 2 adds MalliMarket design tokens, a responsive shared header/footer, reusable UI components, and placeholders for public and role-specific routes. Product, authentication and dashboard functionality will be added in later approved stages.
