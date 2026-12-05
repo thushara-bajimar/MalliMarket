@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout.jsx'
+import AssistantPage from '../pages/AssistantPage.jsx'
 import BuyerDashboardPage from '../pages/BuyerDashboardPage.jsx'
 import BuyerOrdersPage from '../pages/BuyerOrdersPage.jsx'
 import FarmerDashboardPage from '../pages/FarmerDashboardPage.jsx'
@@ -44,6 +45,7 @@ const AppRoutes = () => (
   <Routes>
     <Route element={<AppLayout />}>
       <Route element={<HomePage />} path="/" />
+      <Route element={<AssistantPage />} path="/assistant" />
       <Route element={<MarketplacePage />} path="/marketplace" />
       <Route element={<ProductDetailPage />} path="/marketplace/:productId" />
       <Route element={<LoginPage />} path="/login" />

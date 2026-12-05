@@ -1,3 +1,4 @@
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Badge from '../components/Badge.jsx'
 import Button from '../components/Button.jsx'
@@ -10,16 +11,31 @@ import { useListings } from '../context/ListingsContext.jsx'
 const BuyerDashboardPage = () => {
   const { currentUser } = useAuth()
   const { allListings, orders } = useListings()
-  const availableProducts = allListings
-    .filter((listing) => listing.status === 'active' && Number(listing.quantity) > 0)
-    .sort((first, second) => new Date(second.createdAt ?? second.updatedAt) - new Date(first.createdAt ?? first.updatedAt))
-    .slice(0, 3)
+  const [selectedDistrict, setSelectedDistrict] = useState(currentUser?.district ?? 'all')
+  const [selectedCategory, setSelectedCategory] = useState('all')
   const buyerOrders = orders.filter((order) => order.buyerEmail === currentUser?.email?.toLowerCase())
   const orderStats = {
     totalOrders: buyerOrders.filter((order) => order.type === 'regular').length,
     activeOrders: buyerOrders.filter((order) => order.type === 'regular' && ['pending', 'accepted'].includes(order.status)).length,
     pendingPreorders: buyerOrders.filter((order) => order.type === 'preorder' && order.status === 'pending').length,
   }
+  const availableProducts = useMemo(() => {
+    const matches = allListings.filter((listing) =>
+      listing.status === 'active'
+      && Number(listing.quantity) > 0
+      && (selectedDistrict === 'all' || listing.district === selectedDistrict)
+      && (selectedCategory === 'all' || listing.category === selectedCategory),
+    )
+    const groupedByUnit = new Map()
+    matches.forEach((listing) => {
+      const group = groupedByUnit.get(listing.unit) ?? []
+      group.push(listing)
+      groupedByUnit.set(listing.unit, group)
+    })
+    return [...groupedByUnit.values()]
+      .flatMap((group) => group.sort((first, second) => Number(second.quantity) - Number(first.quantity) || Number(first.price) - Number(second.price)))
+      .slice(0, 3)
+  }, [allListings, selectedCategory, selectedDistrict])
 
   const stats = [
     { label: 'Total orders', value: orderStats.totalOrders },
@@ -58,10 +74,31 @@ const BuyerDashboardPage = () => {
       <section className="mt-10">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-leaf-700">Available now and upcoming</p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink-900">Products to explore</h2>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-leaf-700">Suggestions from current listings</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink-900">Recommended for you</h2>
           </div>
           <Link className="text-sm font-semibold text-leaf-700 hover:text-leaf-900" to="/buyer/orders">My orders</Link>
+        </div>
+        <p className="mt-2 text-sm leading-6 text-ink-500">Based on your selected district/category and available listing quantities. Within each unit, larger quantities and lower listed prices are shown first—not AI predictions.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-1.5">
+            <label className="text-sm font-semibold text-ink-900" htmlFor="buyer-recommend-district">District</label>
+            <select className="min-h-11 rounded-xl border border-soil-200 bg-white px-3.5 text-sm text-ink-900 outline-none focus:border-leaf-500 focus:ring-4 focus:ring-leaf-100" id="buyer-recommend-district" onChange={(event) => setSelectedDistrict(event.target.value)} value={selectedDistrict}>
+              <option value="all">All districts</option>
+              <option>Udupi</option>
+              <option>Dakshina Kannada</option>
+            </select>
+          </div>
+          <div className="grid gap-1.5">
+            <label className="text-sm font-semibold text-ink-900" htmlFor="buyer-recommend-category">Category</label>
+            <select className="min-h-11 rounded-xl border border-soil-200 bg-white px-3.5 text-sm text-ink-900 outline-none focus:border-leaf-500 focus:ring-4 focus:ring-leaf-100" id="buyer-recommend-category" onChange={(event) => setSelectedCategory(event.target.value)} value={selectedCategory}>
+              <option value="all">All categories</option>
+              <option>Flowers</option>
+              <option>Aromatic Plants</option>
+              <option>Medicinal Plants</option>
+              <option>Other</option>
+            </select>
+          </div>
         </div>
         {availableProducts.length ? (
           <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -69,7 +106,7 @@ const BuyerDashboardPage = () => {
           </div>
         ) : (
           <Card className="mt-5">
-            <EmptyState description="Check the marketplace again as farmers add new produce." title="No available products right now" action={<Button as={Link} to="/marketplace" variant="secondary">Browse all listings</Button>} />
+            <EmptyState description="Try another district or category, or browse all current listings." title="No matching available products" action={<Button as={Link} to="/marketplace" variant="secondary">Browse all listings</Button>} />
           </Card>
         )}
       </section>

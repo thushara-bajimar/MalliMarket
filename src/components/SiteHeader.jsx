@@ -7,6 +7,7 @@ const mainLinks = [
   { to: '/', label: 'Home', end: true },
   { to: '/marketplace', label: 'Marketplace' },
   { to: '/about', label: 'About' },
+  { to: '/assistant', label: 'Malli Assistant' },
 ]
 
 const linkClass = ({ isActive }) =>
@@ -30,6 +31,7 @@ const SiteHeader = () => {
         mainLinks[0],
         { to: '/marketplace', label: 'Browse Marketplace' },
         mainLinks[2],
+        mainLinks[3],
         { to: '/buyer/orders', label: 'My Orders' },
       ]
     : mainLinks
@@ -80,7 +82,7 @@ const SiteHeader = () => {
           </span>
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => (
             <NavLink className={linkClass} end={link.end} key={link.to} to={link.to}>
               {link.label}
@@ -88,13 +90,13 @@ const SiteHeader = () => {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">{accountActions}</div>
+        <div className="hidden items-center gap-2 lg:flex">{accountActions}</div>
 
         <button
           aria-controls="mobile-navigation"
           aria-expanded={menuOpen}
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="grid size-11 place-items-center rounded-xl border border-soil-200 bg-white text-ink-900 transition-colors hover:bg-soil-100 focus-visible:ring-2 focus-visible:ring-leaf-500 focus-visible:ring-offset-2 md:hidden"
+          className="grid size-11 place-items-center rounded-xl border border-soil-200 bg-white text-ink-900 transition-colors hover:bg-soil-100 focus-visible:ring-2 focus-visible:ring-leaf-500 focus-visible:ring-offset-2 lg:hidden"
           onClick={() => setMenuOpen((open) => !open)}
           type="button"
         >
@@ -107,7 +109,7 @@ const SiteHeader = () => {
       </div>
 
       {menuOpen && (
-        <nav aria-label="Mobile navigation" className="border-t border-soil-200 bg-white px-4 py-4 shadow-lg md:hidden" id="mobile-navigation">
+        <nav aria-label="Mobile navigation" className="border-t border-soil-200 bg-white px-4 py-4 shadow-lg lg:hidden" id="mobile-navigation">
           <div className="mx-auto grid max-w-7xl gap-1">
             {navLinks.map((link) => (
               <NavLink className={linkClass} end={link.end} key={link.to} onClick={() => setMenuOpen(false)} to={link.to}>

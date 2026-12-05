@@ -24,8 +24,16 @@ const FarmerDashboardPage = () => {
     .map(([unit, quantity]) => `${quantity} ${unit}`)
     .join(' · ') || '0'
   const farmerOrders = orders.filter((order) => order.farmerEmail === currentUser?.email?.toLowerCase())
-  const pendingRequests = farmerOrders.filter((order) => order.status === 'pending').length
+  const pendingOrders = farmerOrders.filter((order) => order.type === 'regular' && order.status === 'pending').length
+  const pendingPreorders = farmerOrders.filter((order) => order.type === 'preorder' && order.status === 'pending').length
   const completedOrders = farmerOrders.filter((order) => order.type === 'regular' && order.status === 'completed').length
+  const interestByProduct = farmerOrders.reduce((totals, order) => {
+    const current = totals[order.listingId] ?? { name: order.productName, count: 0 }
+    current.count += 1
+    totals[order.listingId] = current
+    return totals
+  }, {})
+  const topInterest = Object.values(interestByProduct).sort((first, second) => second.count - first.count).slice(0, 3)
   const recentListings = [...listings]
     .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
     .slice(0, 4)
@@ -33,7 +41,8 @@ const FarmerDashboardPage = () => {
   const stats = [
     { label: 'Active listings', value: activeListings.length, note: 'Currently offered by you' },
     { label: 'Available produce', value: availableQuantity, note: 'Active quantity, grouped by unit' },
-    { label: 'Pending buyer requests', value: pendingRequests, note: 'Regular orders and pre-order requests' },
+    { label: 'Pending orders', value: pendingOrders, note: 'Awaiting your response' },
+    { label: 'Pending pre-orders', value: pendingPreorders, note: 'Simulated future-harvest requests' },
     { label: 'Completed orders', value: completedOrders, note: 'Orders marked fulfilled' },
   ]
 
@@ -53,7 +62,7 @@ const FarmerDashboardPage = () => {
         </div>
       </div>
 
-      <section aria-label="Farmer statistics" className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section aria-label="Farmer statistics" className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {stats.map((stat) => (
           <Card className="p-5" key={stat.label}>
             <p className="text-sm font-medium text-ink-500">{stat.label}</p>
@@ -98,6 +107,25 @@ const FarmerDashboardPage = () => {
           </div>
         </Card>
       </div>
+
+      <Card className="mt-6 p-5 sm:p-6">
+        <SectionHeading
+          description={`${farmerOrders.length} total order or pre-order record${farmerOrders.length === 1 ? '' : 's'} across your listings. This is recorded demo activity, not a forecast.`}
+          title="Buyer interest"
+        />
+        {topInterest.length ? (
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {topInterest.map((item) => (
+              <li className="rounded-xl bg-soil-50 px-4 py-3" key={item.name}>
+                <p className="font-semibold text-ink-900">{item.name}</p>
+                <p className="mt-1 text-sm text-ink-500">{item.count} recorded order{item.count === 1 ? '' : 's'} or request{item.count === 1 ? '' : 's'}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-4 text-sm text-ink-500">No buyer orders or requests have been recorded for your listings yet.</p>
+        )}
+      </Card>
     </div>
   )
 }
