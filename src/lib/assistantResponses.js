@@ -37,17 +37,7 @@ const farmerReply = (question, listings, orders) => {
     const total = active.reduce((sum, listing) => sum + Number(listing.quantity) * Number(listing.price), 0)
     return `The estimated listed value of your active available quantities is ${formatCurrency(total)} (quantity × your listed price). This is an estimate from demo listings, not guaranteed earnings or a market valuation.`
   }
-  if (/improve|better listing|listing tips|description|photos/i.test(question)) {
-    const incomplete = listings.filter((listing) => !listing.description?.trim() || !listing.location?.trim() || !listing.harvestDate || !listing.imageUrl?.trim())
-    const names = incomplete.map((listing) => listing.productName)
-    return names.length
-      ? `A quick completeness check found ${names.join(', ')} could use more detail. Add an accurate description, village/location, expected harvest date and a representative photo where possible. Clear unit and availability details help buyers compare.`
-      : 'Your current listings include descriptions, locations and harvest dates. Keep quantities and expected dates current, use clear product photos, and describe quality or packing details buyers can verify.'
-  }
-  if (/price|pricing|selling price/i.test(question)) {
-    return 'Before setting a price, consider your cultivation and packing costs, quality/grade, unit, transport, harvest timing and recent buyer offers. Compare like-for-like units and treat sample prices here as examples—not live market guidance.'
-  }
-  return 'I can summarize your active products, pending orders and pre-orders, recorded buyer interest, estimated listed value, or share listing and pricing considerations. I use only the data available in this browser demo.'
+  return null
 }
 
 const buyerReply = (question, listings, orders, buyerEmail) => {
@@ -92,17 +82,17 @@ const buyerReply = (question, listings, orders, buyerEmail) => {
       ? `Your recorded orders and requests:\n${buyerOrders.slice(0, 6).map((order) => `${order.productName} — ${order.type === 'preorder' ? 'pre-order' : 'regular order'}: ${order.status}, ${order.quantity} ${order.unit}`).join('\n')}\nOpen My Orders for the full details.`
       : 'There are no orders or pre-order requests recorded for your account yet.'
   }
-  return 'I can find flowers in Udupi, filter current listings by price, compare available quantities, explain pre-orders, or summarize your order statuses. Answers use current marketplace data in this browser demo.'
+  return null
 }
 
 export const getAssistantReply = ({ question, user, listings, orders }) => {
   const normalized = question.trim()
-  if (!normalized) return 'Type a question about current listings, orders or pre-orders.'
+  if (!normalized) return null
   if (user?.role === 'farmer') {
     const ownListings = listings.filter((listing) => listing.ownerEmail?.toLowerCase() === user.email.toLowerCase())
     const ownOrders = orders.filter((order) => order.farmerEmail === user.email.toLowerCase())
     return farmerReply(normalized, ownListings, ownOrders)
   }
   if (user?.role === 'buyer') return buyerReply(normalized, listings, orders, user.email.toLowerCase())
-  return 'Browse the marketplace for current listings. Log in as a farmer or buyer for account-specific listing and order summaries.'
+  return null
 }
