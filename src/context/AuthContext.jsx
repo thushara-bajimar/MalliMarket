@@ -26,6 +26,11 @@ export const AuthProvider = ({ children }) => {
   const [currentUser, setCurrentUser] = useState(() => readStorage(SESSION_KEY, null))
   const [registeredUsers, setRegisteredUsers] = useState(() => readStorage(USERS_KEY, []))
   const [hasLoggedOut, setHasLoggedOut] = useState(false)
+  const adminUserOverview = [...demoUsers, ...registeredUsers].map(({ fullName, email, role }) => ({
+    fullName,
+    email,
+    role,
+  }))
 
   useEffect(() => {
     if (currentUser) {
@@ -71,7 +76,7 @@ export const AuthProvider = ({ children }) => {
   }
 
   return (
-    <AuthContext.Provider value={{ currentUser, hasLoggedOut, login, register, logout }}>
+    <AuthContext.Provider value={{ currentUser, hasLoggedOut, adminUserOverview, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   )

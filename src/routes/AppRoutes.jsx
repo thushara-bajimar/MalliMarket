@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout.jsx'
 import AssistantPage from '../pages/AssistantPage.jsx'
+import AdminDashboardPage from '../pages/AdminDashboardPage.jsx'
 import BuyerDashboardPage from '../pages/BuyerDashboardPage.jsx'
 import BuyerOrdersPage from '../pages/BuyerOrdersPage.jsx'
 import FarmerDashboardPage from '../pages/FarmerDashboardPage.jsx'
@@ -37,7 +38,7 @@ const roleRoutes = [
   },
   {
     role: 'admin',
-    pages: [{ path: '/admin/dashboard', title: 'Admin dashboard', audience: 'Administrator' }],
+    pages: [{ path: '/admin/dashboard', title: 'Admin dashboard', audience: 'Administrator', component: AdminDashboardPage }],
   },
 ]
 
