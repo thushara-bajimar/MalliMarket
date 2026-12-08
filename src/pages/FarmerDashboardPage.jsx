@@ -269,7 +269,7 @@ const FarmerDashboardPage = () => {
         <Card className="bg-soil-50 p-5 sm:p-6">
           <p className="text-sm font-semibold text-ink-900">Marketplace overview</p>
           <p className="mt-2 text-sm leading-6 text-ink-500">
-            Orders, request statuses and inventory changes are saved in this browser demo. No payment is collected.
+            {/* Orders, request statuses and inventory changes are saved in this browser demo. No payment is collected. */}
           </p>
           <div className="mt-5 border-t border-soil-200 pt-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">Your district</p>

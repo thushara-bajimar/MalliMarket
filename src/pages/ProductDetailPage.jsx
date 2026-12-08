@@ -6,7 +6,7 @@ import Card from '../components/Card.jsx'
 import { useListings } from '../context/ListingsContext.jsx'
 import { farmerDisplayName } from '../lib/marketplaceUtils.js'
 
-const fallbackImage = 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85'
+const fallbackImage = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDVMRwf1d7vghwOuC41EbaBboYVwBSo318DWBm5TLA3DQ-1cz2zA_0Sm-U&s=10'
 const today = new Date().toISOString().slice(0, 10)
 
 const formatDate = (dateValue) => new Date(`${dateValue}T00:00:00`).toLocaleDateString('en-IN', {

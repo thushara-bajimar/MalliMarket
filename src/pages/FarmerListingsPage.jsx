@@ -7,7 +7,7 @@ import FarmerListingForm from '../components/FarmerListingForm.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import { useListings } from '../context/ListingsContext.jsx'
 
-const fallbackImage = 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80'
+const fallbackImage = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDVMRwf1d7vghwOuC41EbaBboYVwBSo318DWBm5TLA3DQ-1cz2zA_0Sm-U&s=10'
 const filters = [
   { id: 'all', label: 'All listings' },
   { id: 'active', label: 'Active' },
@@ -150,7 +150,7 @@ const FarmerListingsPage = () => {
           />
         </Card>
       )}
-      <p className="mt-5 text-xs leading-5 text-ink-500">Listings are saved in this browser and associated with your account. This is a demo workspace; prices are not independently verified and product photos are illustrative.</p>
+      {/* <p className="mt-5 text-xs leading-5 text-ink-500">Listings are saved in this browser and associated with your account. This is a demo workspace; prices are not independently verified and product photos are illustrative.</p> */}
     </div>
   )
 }

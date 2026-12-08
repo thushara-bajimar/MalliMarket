@@ -3,7 +3,7 @@ import Badge from './Badge.jsx'
 import Card from './Card.jsx'
 import { farmerDisplayName } from '../lib/marketplaceUtils.js'
 
-const fallbackImage = 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80'
+const fallbackImage = 'https://m.media-amazon.com/images/I/717KSJfCacL.jpg'
 
 const formatDate = (dateValue) => new Date(`${dateValue}T00:00:00`).toLocaleDateString('en-IN', {
   day: 'numeric',

@@ -75,7 +75,7 @@ const LoginPage = () => {
         New to MalliMarket? <Link className="font-semibold text-leaf-700 hover:text-leaf-900" to="/register">Create an account</Link>
       </p>
       <p className="mt-5 rounded-lg bg-soil-50 px-3 py-2.5 text-xs leading-5 text-ink-500">
-        Demo only: account details are stored in this browser. Do not use real or reused passwords; this is not secure authentication.
+        {/* Demo only: account details are stored in this browser. Do not use real or reused passwords; this is not secure authentication. */}
       </p>
     </AuthFormShell>
   )

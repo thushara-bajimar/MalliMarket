@@ -54,7 +54,7 @@ const MarketplacePage = () => {
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-leaf-700">Local produce, more visible</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">Browse the marketplace</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-500">Explore farmer listings across Udupi and Dakshina Kannada. Sample listings and prices are for demonstration, not live market data.</p>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-500">Explore farmer listings across Udupi and Dakshina Kannada.</p>
         </div>
         <Link className="text-sm font-semibold text-leaf-700 hover:text-leaf-900" to="/buyer/dashboard">Go to buyer dashboard</Link>
       </div>

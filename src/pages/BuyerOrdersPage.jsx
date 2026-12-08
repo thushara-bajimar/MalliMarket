@@ -37,7 +37,7 @@ const BuyerOrdersPage = () => {
       </div>
 
       <div className="mt-6 rounded-xl border border-soil-200 bg-soil-50 px-4 py-3 text-sm leading-6 text-ink-700">
-        These records simulate marketplace activity only. No payment is collected, and pre-order commitments are not legally binding.
+        {/* These records simulate marketplace activity only. No payment is collected, and pre-order commitments are not legally binding. */}
       </div>
       <div aria-label="Filter my orders" className="mt-6 flex flex-wrap gap-2" role="group">
         {filters.map(({ id, label }) => (

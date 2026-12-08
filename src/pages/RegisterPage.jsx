@@ -105,7 +105,7 @@ const RegisterPage = () => {
         Already registered? <Link className="font-semibold text-leaf-700 hover:text-leaf-900" to="/login">Log in</Link>
       </p>
       <p className="mt-5 rounded-lg bg-soil-50 px-3 py-2.5 text-xs leading-5 text-ink-500">
-        Demo only: account details, including the demo password, are stored in this browser. Do not enter real or reused passwords; this is not secure authentication.
+        {/* Demo only: account details, including the demo password, are stored in this browser. Do not enter real or reused passwords; this is not secure authentication. */}
       </p>
     </AuthFormShell>
   )

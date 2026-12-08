@@ -48,7 +48,7 @@ const AdminDashboardPage = () => {
         )}
       </Card>
 
-      <p className="mt-4 text-xs leading-5 text-ink-500">User details come from this browser’s demo account data. This page is read-only and does not provide server-side access control.</p>
+      {/* <p className="mt-4 text-xs leading-5 text-ink-500">User details come from this browser’s demo account data. This page is read-only and does not provide server-side access control.</p> */}
     </div>
   )
 }

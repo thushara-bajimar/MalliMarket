@@ -12,7 +12,21 @@ const readListings = () => {
     const stored = localStorage.getItem(STORAGE_KEY)
     if (!stored) return { [DEMO_FARMER_EMAIL]: farmerSampleListings }
     const listingsByOwner = JSON.parse(stored)
-    return listingsByOwner && typeof listingsByOwner === 'object' ? listingsByOwner : {}
+    if (!listingsByOwner || typeof listingsByOwner !== 'object') return {}
+
+    const updatedFlowerImages = {
+      'demo-listing-mallige': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-a8njQBvkOKUy4K0VdvI7gUFfRAnmpZp0xO1-5EctEKWxKriDOYliNbZB&s=10',
+      'demo-listing-marigold': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDVMRwf1d7vghwOuC41EbaBboYVwBSo318DWBm5TLA3DQ-1cz2zA_0Sm-U&s=10',
+    }
+
+    return Object.fromEntries(Object.entries(listingsByOwner).map(([email, ownerListings]) => [
+      email,
+      Array.isArray(ownerListings)
+        ? ownerListings.map((listing) => updatedFlowerImages[listing.id]
+            ? { ...listing, imageUrl: updatedFlowerImages[listing.id] }
+            : listing)
+        : ownerListings,
+    ]))
   } catch {
     return { [DEMO_FARMER_EMAIL]: farmerSampleListings }
   }

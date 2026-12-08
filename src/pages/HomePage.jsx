@@ -10,7 +10,7 @@ const products = [
     type: 'Jasmine flowers',
     district: 'Udupi',
     price: '₹1,200 / kg',
-    image: 'https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-a8njQBvkOKUy4K0VdvI7gUFfRAnmpZp0xO1-5EctEKWxKriDOYliNbZB&s=10',
     alt: 'Pink flower photographed on a soft background',
   },
   {
@@ -18,7 +18,7 @@ const products = [
     type: 'Loose flowers',
     district: 'Dakshina Kannada',
     price: '₹120 / kg',
-    image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80',
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDVMRwf1d7vghwOuC41EbaBboYVwBSo318DWBm5TLA3DQ-1cz2zA_0Sm-U&s=10',
     alt: 'Golden flowers growing in a field',
   },
   {
@@ -26,7 +26,7 @@ const products = [
     type: 'Aromatic crop',
     district: 'Udupi',
     price: '₹180 / kg',
-    image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
+    image: 'https://m.media-amazon.com/images/I/717KSJfCacL.jpg',
     alt: 'A selection of fresh spices and turmeric',
   },
 ]
@@ -95,9 +95,9 @@ const HomePage = () => (
             alt="Flower field in warm evening light"
             className="aspect-4/3 w-full rounded-card object-cover shadow-card sm:aspect-5/4"
             fetchPriority="high"
-            src="https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=1400&q=85"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbAfjizxKA5dzRVG6pE1lf1P8i2X8CFToGAKn1eb6ppfr5he6jFomTCQI&s=10"
           />
-          <p className="mt-3 text-xs text-ink-500">A marketplace for local growers and buyers · Sample imagery</p>
+          <p className="mt-3 text-xs text-ink-500">A marketplace for local growers and buyers</p>
         </div>
       </div>
     </section>
@@ -188,7 +188,7 @@ const HomePage = () => (
             </Card>
           ))}
         </div>
-        <p className="mt-4 text-xs text-ink-500">Sample examples only—not live prices or offers. Product photos are illustrative.</p>
+        {/* <p className="mt-4 text-xs text-ink-500">Sample examples only—not live prices or offers. Product photos are illustrative.</p> */}
       </div>
     </section>
 

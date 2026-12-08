@@ -68,7 +68,7 @@ const BuyerDashboardPage = () => {
 
       <div className="mt-6 flex items-start gap-3 rounded-xl border border-soil-200 bg-soil-50 px-4 py-3 text-sm leading-6 text-ink-700">
         <span aria-hidden="true" className="font-bold text-leaf-700">i</span>
-        <p>These are simulated orders and commitments. No payment is collected and pre-orders are not legally binding.</p>
+        {/* <p>These are simulated orders and commitments. No payment is collected and pre-orders are not legally binding.</p> */}
       </div>
 
       <section className="mt-10">
