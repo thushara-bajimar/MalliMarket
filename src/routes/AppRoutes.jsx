@@ -11,34 +11,29 @@ import HomePage from '../pages/HomePage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
 import MarketplacePage from '../pages/MarketplacePage.jsx'
 import NotFoundPage from '../pages/NotFoundPage.jsx'
-import PlaceholderPage from '../pages/PlaceholderPage.jsx'
 import ProductDetailPage from '../pages/ProductDetailPage.jsx'
 import RegisterPage from '../pages/RegisterPage.jsx'
 import ProtectedRoute from './ProtectedRoute.jsx'
-
-const publicRoutes = [
-  { path: '/about', title: 'About MalliMarket', audience: 'Public page' },
-]
 
 const roleRoutes = [
   {
     role: 'farmer',
     pages: [
-      { path: '/farmer/dashboard', title: 'Farmer dashboard', audience: 'Farmer', component: FarmerDashboardPage },
-      { path: '/farmer/listings', title: 'Farmer listings', audience: 'Farmer', component: FarmerListingsPage },
-      { path: '/farmer/orders', title: 'Farmer orders', audience: 'Farmer', component: FarmerOrdersPage },
+      { path: '/farmer/dashboard', component: FarmerDashboardPage },
+      { path: '/farmer/listings', component: FarmerListingsPage },
+      { path: '/farmer/orders', component: FarmerOrdersPage },
     ],
   },
   {
     role: 'buyer',
     pages: [
-      { path: '/buyer/dashboard', title: 'Buyer dashboard', audience: 'Buyer', component: BuyerDashboardPage },
-      { path: '/buyer/orders', title: 'Buyer orders', audience: 'Buyer', component: BuyerOrdersPage },
+      { path: '/buyer/dashboard', component: BuyerDashboardPage },
+      { path: '/buyer/orders', component: BuyerOrdersPage },
     ],
   },
   {
     role: 'admin',
-    pages: [{ path: '/admin/dashboard', title: 'Admin dashboard', audience: 'Administrator', component: AdminDashboardPage }],
+    pages: [{ path: '/admin/dashboard', component: AdminDashboardPage }],
   },
 ]
 
@@ -51,17 +46,10 @@ const AppRoutes = () => (
       <Route element={<ProductDetailPage />} path="/marketplace/:productId" />
       <Route element={<LoginPage />} path="/login" />
       <Route element={<RegisterPage />} path="/register" />
-      {publicRoutes.map(({ path, title, audience }) => (
-        <Route element={<PlaceholderPage audience={audience} title={title} />} key={path} path={path} />
-      ))}
       {roleRoutes.map(({ role, pages }) => (
         <Route element={<ProtectedRoute roles={[role]} />} key={role}>
-          {pages.map(({ path, title, audience, component: Page }) => (
-            <Route
-              element={Page ? <Page /> : <PlaceholderPage audience={audience} title={title} />}
-              key={path}
-              path={path}
-            />
+          {pages.map(({ path, component: Page }) => (
+            <Route element={<Page />} key={path} path={path} />
           ))}
         </Route>
       ))}

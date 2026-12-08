@@ -12,12 +12,8 @@ const SiteFooter = () => (
       </div>
       <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2">
         <Link className="text-sm font-medium text-ink-500 hover:text-leaf-800" to="/marketplace">Marketplace</Link>
-        <Link className="text-sm font-medium text-ink-500 hover:text-leaf-800" to="/about">About</Link>
         <Link className="text-sm font-medium text-ink-500 hover:text-leaf-800" to="/login">Log in</Link>
       </nav>
-    </div>
-    <div className="border-t border-soil-100 py-3 text-center text-xs text-ink-500">
-      Sample application foundation · Not live market data
     </div>
   </footer>
 )

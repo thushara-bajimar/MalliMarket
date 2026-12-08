@@ -6,7 +6,6 @@ import { useAuth } from '../context/AuthContext.jsx'
 const mainLinks = [
   { to: '/', label: 'Home', end: true },
   { to: '/marketplace', label: 'Marketplace' },
-  { to: '/about', label: 'About' },
   { to: '/assistant', label: 'Malli Assistant' },
 ]
 
@@ -31,7 +30,6 @@ const SiteHeader = () => {
         mainLinks[0],
         { to: '/marketplace', label: 'Browse Marketplace' },
         mainLinks[2],
-        mainLinks[3],
         { to: '/buyer/orders', label: 'My Orders' },
       ]
     : mainLinks
