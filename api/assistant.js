@@ -24,16 +24,19 @@ export default async function handler(request, response) {
 
   try {
     const ai = new GoogleGenAI({ apiKey })
-    const interaction = await ai.interactions.create({
-      model: 'gemini-4-hydrogen',
-      input: question,
-      system_instruction: SYSTEM_INSTRUCTION,
-      generation_config: { max_output_tokens: 700 },
+    const response = await ai.models.generateContent({
+      model: 'gemini-3.5-flash-lite',
+      contents: question,
+      config: {
+        systemInstruction: SYSTEM_INSTRUCTION,
+        maxOutputTokens: 700,
+      },
     })
-    const answer = interaction.output_text?.trim()
+    const answer = response.text?.trim()
     if (!answer) return json({ error: 'The assistant returned an empty reply. Please try again.' }, 502)
     return json({ answer }, 200)
-  } catch {
+  } catch (error) {
+    console.error('Gemini assistant request failed:', error?.message || error)
     return json({ error: 'The AI service could not answer right now. Please try again shortly.' }, 502)
   }
 }
