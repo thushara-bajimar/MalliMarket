@@ -1,76 +1,131 @@
-# MalliMarket
+<div align="center">
 
-MalliMarket is a college-assignment demo marketplace connecting farmers and buyers in Udupi and Dakshina Kannada. Farmers can publish local produce listings, and buyers can browse listings and place demo orders.
+# MalliMarket 🌱
 
-**GitHub repository:** [https://github.com/thushara-bajimar/MalliMarket](https://github.com/thushara-bajimar/MalliMarket)  
-**Live application:** Deployment pending; no verified live URL is available yet.
+### Growing Together. Selling Smarter.
 
-## Main features
+**A local produce marketplace connecting farmers and buyers across Udupi and Dakshina Kannada, Karnataka.**
 
-- **Farmer:** dashboard with listing and order insights, create/edit/delete produce listings, view weather forecasts, and manage buyer orders and pre-order requests.
-- **Buyer:** browse and filter listings, view product details, place regular orders or simulated pre-order requests, and review order history.
-- **Admin:** read-only directory of demo Farmer and Buyer accounts (name, email, and role).
-- **Malli Assistant:** Gemini-powered flower listing description help, general flower handling and farming guidance, and marketplace/pricing-factor answers.
-- Listings, accounts and orders use browser `localStorage` for this demonstration; they are not shared across browsers or devices.
+[Explore the repository](https://github.com/thushara-bajimar/MalliMarket) · [Run it locally](#getting-started) · [See screenshots](#screenshots)
 
-All prices and marketplace records are demo data, not verified market rates. Pre-orders are simulated, are not legally binding and do not reserve stock. Gemini suggestions are general guidance, not verified prices or a substitute for local agricultural expertise.
+</div>
 
-## Technologies
+---
 
-- React with Vite and React Router
-- Tailwind CSS
-- React Context API, hooks, and browser `localStorage`
-- Fetch API with Open-Meteo weather service
-- Google Gemini API using Google's `@google/genai` SDK, through a server-side Vercel Function
-- Oxlint
+## About
 
-## Requirements
+MalliMarket is a full-stack-style demonstration marketplace for local growers and produce buyers. Farmers can share available or upcoming harvests, while buyers can discover produce, compare indicative prices, and submit demo orders or future-harvest requests.
 
-- Node.js and npm
+The project is designed as a college assignment/demo. It is not a live trading platform: listings and prices are sample data, authentication is client-side, and pre-orders do not reserve produce or create binding agreements.
 
-## Run locally
+## Screenshots
 
-```sh
+### Home
+
+![MalliMarket home page](public/mallimarket-home.png)
+
+### Marketplace
+
+![MalliMarket marketplace with filters and sample listings](public/mallimarket-marketplace.png)
+
+## Features
+
+### Farmer experience
+
+- Create, edit, and remove produce listings, including upcoming harvests.
+- Review listing and order information from a farmer dashboard.
+- Manage buyer orders and simulated pre-order requests.
+- View weather forecasts for planning.
+
+### Buyer experience
+
+- Browse and search listings; filter by category, district, and price; sort by price or recency.
+- View product details, indicative prices, quantities, and expected availability.
+- Place demo orders or submit simulated future-harvest requests.
+- Review order history from buyer pages.
+
+### Other functionality
+
+- **Malli Assistant:** optional Gemini-powered help with listing copy, flower handling, farming questions, and factors that influence prices.
+- **Admin view:** read-only directory of demo accounts and roles.
+- **Local persistence:** demo accounts, listings, orders, and sessions are stored in browser `localStorage` and are not synchronized between devices.
+- **Weather data:** weather information is retrieved from Open-Meteo.
+
+## Tech stack
+
+| Area | Technology |
+| --- | --- |
+| UI | React 19, JavaScript, Tailwind CSS 4 |
+| Build tooling | Vite 8 |
+| Routing | React Router 7 |
+| State and persistence | React Context, hooks, browser `localStorage` |
+| Assistant | Google Gemini API via `@google/genai` and a server-side API handler |
+| Weather | Open-Meteo API |
+| Linting | Oxlint |
+
+## Getting started
+
+### Prerequisites
+
+- Node.js (current LTS recommended) and npm
+- A Gemini API key if you want to use Malli Assistant
+
+### Install and run
+
+```bash
+git clone https://github.com/thushara-bajimar/MalliMarket.git
+cd MalliMarket
 npm install
 npm run dev
 ```
 
-Vite prints the local development URL after startup. Its development-only middleware exposes `/api/assistant` and uses the same handler as the Vercel Function.
+Open the local URL printed by Vite (typically `http://localhost:5173`). The Vite development server includes a local `/api/assistant` middleware for the assistant endpoint.
 
-## Demo accounts and authentication notice
+### Configure the AI assistant (optional)
 
-Use the following seeded accounts on the login page:
-
-| Role | Email |
-|---|---|
-| Farmer | `farmer@mallimarket.com` |
-| Buyer | `buyer@mallimarket.com` |
-| Admin | `admin@mallimarket.com` |
-
-The shared demo password is `MalliDemo123!`. These are public demo credentials, not private account credentials. Authentication is frontend demo logic only. Accounts and sessions are stored in this browser; this is not secure authentication or server-side role authorization. Do not enter real/reused passwords or sensitive personal information.
-
-## Gemini API key configuration
-
-1. Create a key in [Google AI Studio](https://aistudio.google.com/apikey).
+1. Create an API key in [Google AI Studio](https://aistudio.google.com/apikey).
 2. Copy `.env.example` to `.env.local` in the project root.
-3. Replace the placeholder with your own `GEMINI_API_KEY` value in `.env.local` and restart the development server.
+3. Set `GEMINI_API_KEY` in `.env.local`, then restart the development server.
 
-Keep the key private. `.env.local` is ignored by Git, and the key is read only by the server-side assistant function; do not rename it to a `VITE_` variable. The browser posts the question to `/api/assistant`, which calls Gemini and returns the response. The endpoint uses the `@google/genai` SDK and the Gemini Interactions API. Vite's `npm run preview` serves the built frontend only; use the Vercel deployment below to run the API function with a production build.
+Keep the key private. `.env.local` is ignored by Git. Do not expose the key through a `VITE_` variable; the browser sends questions to `/api/assistant`, and the server-side handler calls Gemini. Without a configured key, the rest of the application can still be explored, but assistant requests will not work.
 
-## Deploy with Vercel
+## Demo login
 
-1. Import the GitHub repository above into Vercel.
-2. Use the Vite build command `npm run build` and output directory `dist` (or Vercel's detected Vite settings).
-3. In the Vercel project settings, add `GEMINI_API_KEY` as a server-side environment variable for the deployment environments you use. Do not add a `VITE_` prefix.
-4. Deploy or redeploy. Vercel runs the root `api/assistant.js` as the `/api/assistant` serverless function.
+Use the seeded credentials on the login page:
 
-Static-only hosting does not run this serverless function. Configure a compatible serverless function host if not deploying on Vercel. Deployment is still pending; add the resulting verified live URL here after deployment.
+| Role | Email | Password |
+| --- | --- | --- |
+| Farmer | `farmer@mallimarket.com` | `MalliDemo123!` |
+| Buyer | `buyer@mallimarket.com` | `MalliDemo123!` |
+| Admin | `admin@mallimarket.com` | `MalliDemo123!` |
+
+These are public demo credentials. Authentication and role checks are frontend-only and are **not secure**. Do not use real or reused passwords, or enter sensitive personal information.
 
 ## Available scripts
 
-- `npm run dev` — start the development server.
-- `npm run build` — create a production build in `dist/`.
-- `npm run preview` — preview the production build locally.
-- `npm run lint` — run Oxlint.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server. |
+| `npm run build` | Create the production frontend in `dist/`. |
+| `npm run preview` | Preview the built frontend locally. |
+| `npm run lint` | Run Oxlint. |
 
-There is currently no automated test script. Build and lint checks are available; manually verify the demo workflows and API integration before submission.
+There is no automated test script configured at this time. `npm run preview` serves the built frontend only; it does not provide the assistant API route.
+
+## Deployment
+
+The app can be deployed to Vercel, which can run the root `api/assistant.js` handler as `/api/assistant`.
+
+1. Import the repository into Vercel.
+2. Set the build command to `npm run build` and the output directory to `dist` (or use Vercel's detected Vite settings).
+3. Add `GEMINI_API_KEY` as a server-side environment variable in the Vercel project settings. Do not use a `VITE_` prefix.
+4. Deploy or redeploy the project.
+
+A static-only host will serve the frontend but will not run the assistant API. No verified live deployment URL is available yet.
+
+## Important demo limitations
+
+- All marketplace records and prices are sample data, not verified or current market rates.
+- Data in `localStorage` is specific to the current browser and can be cleared by the user.
+- Pre-orders are simulated planning requests; they are not legally binding and do not reserve stock.
+- Assistant output is general guidance, not a verified price quote or a substitute for local agricultural expertise. Consult a local agriculture professional for specific or high-stakes crop advice.
